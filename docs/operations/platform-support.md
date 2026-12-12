@@ -109,6 +109,11 @@ Choose fallback behavior explicitly:
 
 ## macOS
 
+Version 0.1.9 uses Core 1.1.18. An explicit
+`discover_sources(SourceQuery.kind(SourceKind.APPLICATION))` query and exact
+process-set admission enumerate applications without inspecting microphone
+devices. Discovery without a query continues to include all source kinds.
+
 Application capture needs screen and system-audio recording permission.
 System-audio capture uses the same operating-system recording permission and
 includes the complete output mix.
