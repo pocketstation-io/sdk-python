@@ -18,8 +18,8 @@ class RuntimeCompatibility:
 
 
 RUNTIME_COMPATIBILITY = RuntimeCompatibility(
-    sdk_version="0.1.8",
-    core_version="1.1.17",
+    sdk_version="0.1.9",
+    core_version="1.1.18",
     relay_connector_version="0.1.6",
     python_requires=">=3.11",
     python_abi="abi3-py311",

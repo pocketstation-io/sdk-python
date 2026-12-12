@@ -1,10 +1,11 @@
 use pocketstation::{
     ApplicationPolicyObservation, ApplicationProcessSet, ApplicationSelector,
     CaptureAuthorizationSnapshot, CaptureOpenOutcome, CapturePermissionLifecycle, CaptureScope,
-    CaptureSessionGrant, CaptureSource, DeviceId, DeviceSelector, ObservedProcessInstance,
-    PermissionEpoch, PermissionObservation, Platform, ProcessId, ProcessSetError, ProcessTreeScope,
-    SelectorPersistenceScope, Source, SourceIdentityStrength, SourceKind, SourceQuery, SourceState,
-    StableSourceId, MAX_APPLICATION_PROCESS_SET_MEMBERS,
+    CaptureSessionGrant, CaptureSource, DeviceId, DeviceSelector, LocalSourceProvider,
+    ObservedProcessInstance, PermissionEpoch, PermissionObservation, Platform, ProcessId,
+    ProcessSetError, ProcessTreeScope, SelectorPersistenceScope, Source, SourceIdentityStrength,
+    SourceKind, SourceProvider, SourceQuery, SourceState, StableSourceId,
+    MAX_APPLICATION_PROCESS_SET_MEMBERS,
 };
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -692,12 +693,18 @@ fn python_discover_sources(
     value: Option<String>,
 ) -> PyResult<Vec<PythonDiscoveredSource>> {
     let query = parse_source_query(query_kind, value)?;
-    Ok(
-        pocketstation::resolve_query(&query, &pocketstation::discover_sources())
-            .into_iter()
-            .map(discovered_source)
-            .collect(),
-    )
+    Ok(discovered_sources(&query, &LocalSourceProvider))
+}
+
+fn discovered_sources(
+    query: &SourceQuery,
+    provider: &impl SourceProvider,
+) -> Vec<PythonDiscoveredSource> {
+    provider
+        .discover(query)
+        .into_iter()
+        .map(discovered_source)
+        .collect()
 }
 
 #[pyfunction(name = "application_capture_available")]
@@ -741,6 +748,39 @@ pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::cell::RefCell;
+
+    #[test]
+    fn given_source_queries_when_discovered_then_core_provider_receives_original_scope() {
+        #[derive(Default)]
+        struct RecordingSourceProvider {
+            queries: RefCell<Vec<SourceQuery>>,
+        }
+
+        impl SourceProvider for RecordingSourceProvider {
+            fn discover(&self, query: &SourceQuery) -> Vec<CaptureSource> {
+                self.queries.borrow_mut().push(query.clone());
+                vec![fixture_source()]
+            }
+        }
+
+        let provider = RecordingSourceProvider::default();
+        let queries = [
+            SourceQuery::Any,
+            SourceQuery::App("Fixture".to_owned()),
+            SourceQuery::ByKind(SourceKind::Application),
+            SourceQuery::ByKind(SourceKind::InputDevice),
+            SourceQuery::ByStableKey("pw-app:42".to_owned()),
+            SourceQuery::Playing,
+        ];
+        for query in &queries {
+            let sources = discovered_sources(query, &provider);
+            assert_eq!(sources.len(), 1);
+            assert_eq!(sources[0].stable_key, "pw-app:42");
+            assert_eq!(sources[0].process_id, Some(42));
+        }
+        assert_eq!(*provider.queries.borrow(), queries);
+    }
 
     fn fixture_source() -> CaptureSource {
         CaptureSource {

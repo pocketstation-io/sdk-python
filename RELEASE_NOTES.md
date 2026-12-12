@@ -1,5 +1,26 @@
 # PocketStation for Python release notes
 
+## 0.1.9 — 2026-12-11
+
+### Fixed
+
+On macOS, `discover_sources(SourceQuery.kind(SourceKind.APPLICATION))` lists
+applications without enumerating microphone devices. The native module uses
+Core 1.1.18, and passes each discovery query to Core's source provider before
+converting its results for Python. Exact process-set admission and revalidation
+also avoid microphone enumeration.
+
+Existing Python APIs and broad source discovery are unchanged. Application
+capture still requires the operating system's recording permission; microphone
+capture remains an explicit request. This update adds no physical-device,
+audio-quality or new platform qualification.
+
+Upgrade without changing your Session declarations:
+
+```console
+python -m pip install --upgrade pocketstation==0.1.9
+```
+
 ## 0.1.8
 
 The native module uses Core 1.1.17. On Windows, application discovery checks

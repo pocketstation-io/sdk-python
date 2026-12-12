@@ -40,6 +40,21 @@ exits. The iterator receives audio through a native queue that holds 32 frames
 by default. If Python stops reading and the queue fills, PocketStation drops
 new frames and reports the loss.
 
+On macOS, use an application-kind query when you only need the application
+inventory. Version 0.1.9 forwards this query to Core without enumerating
+microphone devices:
+
+```python
+from pocketstation import discover_sources
+from pocketstation.sources import SourceKind, SourceQuery
+
+applications = discover_sources(SourceQuery.kind(SourceKind.APPLICATION))
+```
+
+`discover_sources()` without a query still requests the complete source
+inventory, including microphone devices. Selecting an application does not
+request microphone capture.
+
 ## Capture an explicitly selected process set
 
 Version 0.1.7 adds `discover_process_instances()` and
