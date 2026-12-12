@@ -6131,6 +6131,40 @@
     },
     {
       "ecosystem": "rpm",
+      "license_expression": "LGPL-2.1-or-later",
+      "name": "alsa-lib",
+      "notice_origins": [
+        {
+          "origin": "alsa-lib-1.2.16.1/COPYING",
+          "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b"
+        }
+      ],
+      "notices": [
+        "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b"
+      ],
+      "source_sha256": "6b97af0eda171baf3507e752ec3bf6d871264ec6216116cbbc22da81b8f853d0",
+      "source_url": "https://vault.almalinux.org/9.9/AppStream/Source/Packages/alsa-lib-1.2.16.1-1.el9.src.rpm",
+      "version": "1.2.16.1-1.el9"
+    },
+    {
+      "ecosystem": "rpm",
+      "license_expression": "Apache-2.0",
+      "name": "openssl-libs",
+      "notice_origins": [
+        {
+          "origin": "openssl-3.5.10/LICENSE.txt",
+          "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+        }
+      ],
+      "notices": [
+        "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+      ],
+      "source_sha256": "fc1e333a970ecc740ea462c5ff8cdb6759e13ae3f7fd8b998e0de9c9d32ea65f",
+      "source_url": "https://vault.almalinux.org/9.9/BaseOS/Source/Packages/openssl-3.5.10-1.el9_9.src.rpm",
+      "version": "3.5.10-1.el9_9"
+    },
+    {
+      "ecosystem": "rpm",
       "license_expression": "Apache-2.0",
       "name": "openssl-libs",
       "notice_origins": [
@@ -6162,6 +6196,28 @@
       "source_sha256": "33313dd77b97a5787afda11aceb2150dc2930668fdb3a279c4fbea61c06a14d1",
       "source_url": "https://vault.almalinux.org/9.8/BaseOS/Source/Packages/openssl-3.5.8-2.el9_8.src.rpm",
       "version": "3.5.8-2.el9_8"
+    },
+    {
+      "ecosystem": "rpm",
+      "license_expression": "MIT",
+      "name": "pipewire-libs",
+      "notice_origins": [
+        {
+          "origin": "pipewire-1.4.11/COPYING",
+          "sha256": "8909c319a7e27dbb33a15b9035f89ab3b7b2f6a12f8bcddc755206a8db1ada44"
+        },
+        {
+          "origin": "pipewire-1.4.11/LICENSE",
+          "sha256": "be4be5d77424833edf31f53fc1f1cecb6996b9e2d747d9e6fb8f878362ebc92b"
+        }
+      ],
+      "notices": [
+        "8909c319a7e27dbb33a15b9035f89ab3b7b2f6a12f8bcddc755206a8db1ada44",
+        "be4be5d77424833edf31f53fc1f1cecb6996b9e2d747d9e6fb8f878362ebc92b"
+      ],
+      "source_sha256": "71b03b8addfdf5553592aa26a57eddfcbceb6915a9a26ad18fd06cf55f281bff",
+      "source_url": "https://vault.almalinux.org/9.9/AppStream/Source/Packages/pipewire-1.4.11-1.1.el9_9.src.rpm",
+      "version": "1.4.11-1.1.el9_9"
     },
     {
       "ecosystem": "rpm",
